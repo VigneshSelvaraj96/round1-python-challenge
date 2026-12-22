@@ -8,7 +8,7 @@ There are two parts:
 1. `warmup.py`: a short algorithm problem (about 10 minutes).
 2. `challenge.py`: a practical problem, with follow-up requirements added during the interview (about 20 minutes).
 
-This week's problems: `longest-streak` and `crew-checkins` (week 2026-W51). Your copy keeps these problems even if this template changes later.
+This week's problems: `shift-pair` and `equipment-scans` (week 2026-W52). Your copy keeps these problems even if this template changes later.
 
 ## Setup (at the start of the call, about 5 minutes)
 

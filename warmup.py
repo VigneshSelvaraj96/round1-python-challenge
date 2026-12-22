@@ -1,15 +1,16 @@
 """
-Warm-up (about 10 minutes): longest-streak, week 2026-W51
+Warm-up (about 10 minutes): shift-pair, week 2026-W52
 
-days is a list of booleans, one per day: True if the crew worked that
-day. Return the length of the longest run of consecutive working days.
+durations is a list of job lengths in minutes. Return the indices (i,
+j), with i < j, of the two different jobs whose lengths add up to
+exactly target. Exactly one such pair exists.
 
 Examples:
 
-    longest_streak([True, True, False, True, True, True, False])  ->  3
-    longest_streak([])  ->  0
+    shift_pair([45, 90, 30, 120], 150)  ->  (2, 3)
+    shift_pair([60, 60, 15], 120)  ->  (0, 1)
 """
 
 
-def longest_streak(days):
+def shift_pair(durations, target):
     raise NotImplementedError("Your code goes here")

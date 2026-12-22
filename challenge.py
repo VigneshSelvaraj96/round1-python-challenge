@@ -1,35 +1,35 @@
 """
-Round 1 Python challenge (variant: crew-checkins, week 2026-W51)
+Round 1 Python challenge (variant: equipment-scans, week 2026-W52)
 
-Crews check in from their phones when they arrive at a property, and
-each check-in is sent to our server.
+Every time a piece of equipment is checked out or returned, the yard
+scanner sends a scan event.
 
 Each event looks like this:
 
-    {"checkin_id": "c1", "crew_id": "CREW-1", "property": "12 Oak St", "checked_in_at": "2026-04-06T07:30:00"}
+    {"scan_id": "s1", "equipment_id": "CHIPPER-1", "holder": "Crew A", "scanned_at": "2026-05-11T06:50:00"}
 
-Write current_location(events) that returns a dict of {crew_id: property}
-with the property each crew checked in to most recently.
+Write current_holder(events) that returns a dict of {equipment_id: holder}
+with who holds each piece of equipment right now, based on its most recent scan.
 
 Note: the sender sometimes delivers the same event more than once.
 
 For EVENTS below, the expected result is:
 
-    {"CREW-1": "88 Maple Dr", "CREW-2": "40 Elm Ave"}
+    {"CHIPPER-1": "Crew C", "MOWER-3": "Crew B"}
 """
 
 EVENTS = [
-    {"checkin_id": "c1", "crew_id": "CREW-1", "property": "12 Oak St", "checked_in_at": "2026-04-06T07:30:00"},
-    {"checkin_id": "c2", "crew_id": "CREW-2", "property": "40 Elm Ave", "checked_in_at": "2026-04-06T07:45:00"},
-    {"checkin_id": "c3", "crew_id": "CREW-1", "property": "7 Pine Rd", "checked_in_at": "2026-04-06T10:15:00"},
-    {"checkin_id": "c3", "crew_id": "CREW-1", "property": "7 Pine Rd", "checked_in_at": "2026-04-06T10:15:00"},
-    {"checkin_id": "c4", "crew_id": "CREW-1", "property": "88 Maple Dr", "checked_in_at": "2026-04-06T13:00:00"},
+    {"scan_id": "s1", "equipment_id": "CHIPPER-1", "holder": "Crew A", "scanned_at": "2026-05-11T06:50:00"},
+    {"scan_id": "s2", "equipment_id": "MOWER-3", "holder": "Crew B", "scanned_at": "2026-05-11T07:00:00"},
+    {"scan_id": "s3", "equipment_id": "CHIPPER-1", "holder": "Yard", "scanned_at": "2026-05-11T12:00:00"},
+    {"scan_id": "s3", "equipment_id": "CHIPPER-1", "holder": "Yard", "scanned_at": "2026-05-11T12:00:00"},
+    {"scan_id": "s4", "equipment_id": "CHIPPER-1", "holder": "Crew C", "scanned_at": "2026-05-11T13:10:00"},
 ]
 
 
-def current_location(events):
+def current_holder(events):
     raise NotImplementedError("Your code goes here")
 
 
 if __name__ == "__main__":
-    print(current_location(EVENTS))
+    print(current_holder(EVENTS))

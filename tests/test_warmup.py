@@ -1,14 +1,14 @@
 import pytest
 
-from warmup import longest_streak
+from warmup import shift_pair
 
 EXAMPLES = [
-    (([True, True, False, True, True, True, False],), 3),
-    (([],), 0),
+    (([45, 90, 30, 120], 150), (2, 3)),
+    (([60, 60, 15], 120), (0, 1)),
 ]
 
 
 @pytest.mark.parametrize("args, expected", EXAMPLES)
 def test_warmup_examples(args, expected):
     """Fails until the warm-up is solved. That's expected until you solve it."""
-    assert longest_streak(*args) == expected
+    assert shift_pair(*args) == expected
