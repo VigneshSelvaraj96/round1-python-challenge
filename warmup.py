@@ -1,16 +1,16 @@
 """
-Warm-up (about 10 minutes): shift-pair, week 2026-W52
+Warm-up (about 10 minutes): first-repeat, week 2026-W53
 
-durations is a list of job lengths in minutes. Return the indices (i,
-j), with i < j, of the two different jobs whose lengths add up to
-exactly target. Exactly one such pair exists.
+crew_ids is the order crews checked in today. Return the first crew ID
+to check in a second time, meaning the repeat that happens earliest in
+the list. Return None if no crew repeats.
 
 Examples:
 
-    shift_pair([45, 90, 30, 120], 150)  ->  (2, 3)
-    shift_pair([60, 60, 15], 120)  ->  (0, 1)
+    first_repeat(['C3', 'C1', 'C4', 'C1', 'C3'])  ->  'C1'
+    first_repeat(['C1', 'C2'])  ->  None
 """
 
 
-def shift_pair(durations, target):
+def first_repeat(crew_ids):
     raise NotImplementedError("Your code goes here")

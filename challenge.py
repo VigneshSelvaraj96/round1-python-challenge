@@ -1,35 +1,35 @@
 """
-Round 1 Python challenge (variant: equipment-scans, week 2026-W52)
+Round 1 Python challenge (variant: lead-stages, week 2026-W53)
 
-Every time a piece of equipment is checked out or returned, the yard
-scanner sends a scan event.
+Our CRM sends an update event whenever a sales lead moves to a new
+stage.
 
 Each event looks like this:
 
-    {"scan_id": "s1", "equipment_id": "CHIPPER-1", "holder": "Crew A", "scanned_at": "2026-05-11T06:50:00"}
+    {"update_id": "u1", "lead_id": "L-501", "stage": "new", "updated_at": "2026-06-08T09:00:00"}
 
-Write current_holder(events) that returns a dict of {equipment_id: holder}
-with who holds each piece of equipment right now, based on its most recent scan.
+Write latest_stage(events) that returns a dict of {lead_id: stage}
+with each lead's most recent stage.
 
 Note: the sender sometimes delivers the same event more than once.
 
 For EVENTS below, the expected result is:
 
-    {"CHIPPER-1": "Crew C", "MOWER-3": "Crew B"}
+    {"L-501": "quoted", "L-502": "new"}
 """
 
 EVENTS = [
-    {"scan_id": "s1", "equipment_id": "CHIPPER-1", "holder": "Crew A", "scanned_at": "2026-05-11T06:50:00"},
-    {"scan_id": "s2", "equipment_id": "MOWER-3", "holder": "Crew B", "scanned_at": "2026-05-11T07:00:00"},
-    {"scan_id": "s3", "equipment_id": "CHIPPER-1", "holder": "Yard", "scanned_at": "2026-05-11T12:00:00"},
-    {"scan_id": "s3", "equipment_id": "CHIPPER-1", "holder": "Yard", "scanned_at": "2026-05-11T12:00:00"},
-    {"scan_id": "s4", "equipment_id": "CHIPPER-1", "holder": "Crew C", "scanned_at": "2026-05-11T13:10:00"},
+    {"update_id": "u1", "lead_id": "L-501", "stage": "new", "updated_at": "2026-06-08T09:00:00"},
+    {"update_id": "u2", "lead_id": "L-502", "stage": "new", "updated_at": "2026-06-08T09:20:00"},
+    {"update_id": "u3", "lead_id": "L-501", "stage": "contacted", "updated_at": "2026-06-08T11:00:00"},
+    {"update_id": "u3", "lead_id": "L-501", "stage": "contacted", "updated_at": "2026-06-08T11:00:00"},
+    {"update_id": "u4", "lead_id": "L-501", "stage": "quoted", "updated_at": "2026-06-08T16:45:00"},
 ]
 
 
-def current_holder(events):
+def latest_stage(events):
     raise NotImplementedError("Your code goes here")
 
 
 if __name__ == "__main__":
-    print(current_holder(EVENTS))
+    print(latest_stage(EVENTS))

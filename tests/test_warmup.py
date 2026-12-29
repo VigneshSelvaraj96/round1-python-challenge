@@ -1,14 +1,14 @@
 import pytest
 
-from warmup import shift_pair
+from warmup import first_repeat
 
 EXAMPLES = [
-    (([45, 90, 30, 120], 150), (2, 3)),
-    (([60, 60, 15], 120), (0, 1)),
+    ((['C3', 'C1', 'C4', 'C1', 'C3'],), 'C1'),
+    ((['C1', 'C2'],), None),
 ]
 
 
 @pytest.mark.parametrize("args, expected", EXAMPLES)
 def test_warmup_examples(args, expected):
     """Fails until the warm-up is solved. That's expected until you solve it."""
-    assert shift_pair(*args) == expected
+    assert first_repeat(*args) == expected

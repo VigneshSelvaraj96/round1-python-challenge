@@ -1,4 +1,4 @@
-from challenge import EVENTS, current_holder
+from challenge import EVENTS, latest_stage
 
 
 def test_environment_ready():
@@ -8,4 +8,4 @@ def test_environment_ready():
 
 def test_sample_output():
     """Fails until the challenge is solved. That's expected until you solve it."""
-    assert current_holder(EVENTS) == {'CHIPPER-1': 'Crew C', 'MOWER-3': 'Crew B'}
+    assert latest_stage(EVENTS) == {'L-501': 'quoted', 'L-502': 'new'}
